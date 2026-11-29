@@ -1,0 +1,39 @@
+name: ci
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch pinned dependencies
+        run: ./scripts/fetch_deps.sh
+      - name: C unit tests (ASan + UBSan)
+        run: make test
+      - name: Software-in-the-loop simulator
+        run: make sim && ./build/sim --text
+      - name: Python host tests (decoder + C/Python integration)
+        run: |
+          pip install pytest pyserial
+          cd host && pytest -v
+
+  firmware:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ARM GCC
+        run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
+      - name: Fetch pinned dependencies
+        run: ./scripts/fetch_deps.sh
+      - name: Build firmware (-Werror)
+        run: make firmware
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vibmon-firmware
+          path: |
+            build/fw/vibmon.elf
+            build/fw/vibmon.bin
+            build/fw/vibmon.map
