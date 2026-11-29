@@ -36,7 +36,24 @@ against a simulated ADXL345, and the same code runs on the board.
 | Python tests | **12 pass** (decoder + C-simulator → Python cross-check); **5** hardware tests skip until a board is connected |
 | Firmware build | `arm-none-eabi-gcc -O2 -Werror`: **17.7 KB flash (3.4 %)**, **31.5 KB RAM (24 %)** including a 24 KB FreeRTOS heap |
 
-**On hardware:** run the HIL tests and fill in the measured DSP time, CPU load and sample rate here.
+## Hardware validation status
+
+| Parameter | Value | Source |
+|---|---|---|
+| STM32 clock | 84 MHz | Firmware configuration |
+| Accelerometer sampling target | 800 Hz | Firmware configuration |
+| Sampling interval | 1.25 ms | Calculated from configured rate |
+| FFT window | 256 samples | Firmware configuration |
+| FFT frequency resolution | 3.125 Hz | Calculated |
+| FFT update rate | 3.125 Hz | Calculated |
+| ADXL345 device ID | 0xE5 expected | Hardware verification required |
+| Average CPU utilization | Not measured | Hardware profiling required |
+| Peak CPU utilization | Not measured | Not currently instrumented |
+| FFT execution time | Not measured | DWT hardware profiling required |
+| Dropped samples | Not measured | Hardware testing required |
+
+Measured values will be filled in from `host/tests/test_hil.py` and the host monitor's CSV log once
+hardware runs are complete; raw logs will be committed under `docs/hardware-results/`.
 
 ## Hardware
 
