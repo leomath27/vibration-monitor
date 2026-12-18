@@ -1,0 +1,87 @@
+{
+  "name": "sine_sweep_20_380",
+  "settle_s": 1.0,
+  "limits": {
+    "freq_tol_hz": 1.5,
+    "amp_tol_pct": 10.0,
+    "max_dropped": 0,
+    "max_cpu_pct": 50.0
+  },
+  "points": [
+    {
+      "hz": 20,
+      "amplitude_mg": 250,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 30,
+      "amplitude_mg": 250,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 40,
+      "amplitude_mg": 250,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 50,
+      "amplitude_mg": 250,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 60,
+      "amplitude_mg": 250,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 80,
+      "amplitude_mg": 250,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 100,
+      "amplitude_mg": 250,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 125,
+      "amplitude_mg": 250,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 150,
+      "amplitude_mg": 250,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 175,
+      "amplitude_mg": 250,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 200,
+      "amplitude_mg": 250,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 250,
+      "amplitude_mg": 200,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 300,
+      "amplitude_mg": 200,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 350,
+      "amplitude_mg": 200,
+      "dwell_s": 3.0
+    },
+    {
+      "hz": 380,
+      "amplitude_mg": 200,
+      "dwell_s": 3.0
+    }
+  ]
+}
