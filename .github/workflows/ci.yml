@@ -17,8 +17,14 @@ jobs:
         run: make sim && ./build/sim --text
       - name: Python host tests (decoder + C/Python integration)
         run: |
-          pip install pytest pyserial
+          pip install pytest pyserial numpy
           cd host && pytest -v
+      - name: NI test-station sweep (simulated device and reference)
+        run: cd host && python -m vibmon_host.ni.sweep --profile ../ni/profiles/sine_sweep.json --simulate --out results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ni-sweep-report
+          path: host/results/
 
   firmware:
     runs-on: ubuntu-24.04

@@ -100,6 +100,22 @@ VIBMON_PORT=/dev/tty.usbmodem1103 pytest tests/test_hil.py -v     # hardware-in-
 Tap the desk or hold a phone on vibrate against the board: the peak frequency and RMS jump, and after about a second
 the LED turns on.
 
+## NI test station (FlexLogger + NI-DAQmx)
+
+`host/vibmon_host/ni/` automates a vibration qualification sweep against a calibrated NI reference
+accelerometer: it drives a shaker through **NI-DAQmx**, runs the test session in **NI FlexLogger** through its
+Python Automation API (log naming, test properties, notes, device results written into FlexLogger channels),
+compares the device with the reference at each step and writes a pass/fail report. Setup and wiring are in
+[`ni/README.md`](ni/README.md).
+
+```sh
+make sim && cd host
+python3 -m vibmon_host.ni.sweep --profile ../ni/profiles/sine_sweep.json --simulate --out results   # no hardware
+```
+
+Simulated run (C simulator as the device): **15/15 steps pass**, worst error **0.05 Hz** and **0.7 %**.
+Hardware numbers will be added once the sweep has run on the NI station.
+
 ## Layout
 
 ```
@@ -109,6 +125,8 @@ firmware/port/stm32f446/  register-level drivers (clock, SPI2, USART2 + DMA, EXT
 tests/                    Unity tests + fake_adxl345 (register file, FIFO, overrun, fault injection)
 sim/                      software-in-the-loop simulator
 host/                     Python decoder, live monitor, pytest (unit, integration, hardware-in-the-loop)
+host/vibmon_host/ni/      NI test station: DAQmx reference + shaker drive, FlexLogger automation, sweep + report
+ni/                       test-station setup guide and sweep profiles
 .github/workflows/ci.yml  unit tests, simulator, Python tests, firmware build with artifacts
 ```
 

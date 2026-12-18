@@ -1,0 +1,5 @@
+# NI test station (Windows with NI-DAQmx and FlexLogger installed)
+-r requirements.txt
+numpy>=1.24
+nidaqmx>=1.0
+niflexlogger-automation>=1.0
